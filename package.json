@@ -25,7 +25,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "bench": "npm run build:packages && node --expose-gc tests/benchmarks/run.mjs",
-    "clean": "rm -rf packages/*/dist packages/*/tsconfig.tsbuildinfo apps/playground/.next apps/playground/out",
+    "clean": "node -e \"const fs=require('fs');for(const p of fs.readdirSync('packages').flatMap(d=>['packages/'+d+'/dist','packages/'+d+'/tsconfig.tsbuildinfo']).concat('apps/playground/.next','apps/playground/out'))fs.rmSync(p,{recursive:true,force:true})\"",
     "dev": "npm run build:packages && npm run dev -w @workfonic/dataghost-playground"
   },
   "devDependencies": {

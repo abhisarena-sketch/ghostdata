@@ -4,9 +4,9 @@
   "private": true,
   "description": "Browser playground for DataGhost. Runs the real engine locally; nothing is uploaded.",
   "scripts": {
-    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev",
-    "build": "NEXT_TELEMETRY_DISABLED=1 next build",
-    "start": "NEXT_TELEMETRY_DISABLED=1 npx --yes serve@14.2.4 out",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx --yes serve@14.2.4 out",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
