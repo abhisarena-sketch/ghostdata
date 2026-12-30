@@ -20,6 +20,14 @@ First release.
 - Browser playground (Next.js static export) running the engine locally.
 - Benchmarks at 1k, 10k and 100k records.
 
+### Fixed
+
+- `npm run build` and `npm run dev` now work in the default Windows shell.
+
+### Security
+
+- `papaparse` updated to 5.7.2. Earlier versions could be stalled by a crafted CSV file ([GHSA-2m3w-6mh6-8j3w](https://github.com/advisories/GHSA-2m3w-6mh6-8j3w)).
+
 ### Determinism
 
 - Generator version `1.0.0`. Default reference date `2026-01-01T00:00:00Z`.

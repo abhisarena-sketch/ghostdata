@@ -122,6 +122,20 @@ describe("CSV", () => {
     expect(toCsv([{ a: "=1" }], { formulaGuard: false })).toContain("\n=1\n");
   });
 
+  it("parses a single quoted column in linear time", () => {
+    // papaparse before 5.7.1 rescanned the rest of the input for every quoted cell (GHSA-2m3w-6mh6-8j3w).
+    const time = (rows: number) => {
+      const text = "a\n" + '"x"\n'.repeat(rows);
+      const start = performance.now();
+      expect(parseCsv(text)).toHaveLength(rows);
+      return performance.now() - start;
+    };
+    time(50_000); // warm up
+    const small = Math.min(time(50_000), time(50_000), time(50_000));
+    // 8x the rows: about 8x when linear, about 40x with the old parser.
+    expect(time(400_000) / small).toBeLessThan(25);
+  }, 30_000);
+
   it("streams rows across chunk boundaries including quoted newlines", () => {
     const records = Array.from({ length: 30 }, (_, i) => ({ id: i, note: i % 3 ? `plain ${i}` : `multi\nline, "quoted" ${i}`, nested: { v: i } }));
     const text = toCsv(records);

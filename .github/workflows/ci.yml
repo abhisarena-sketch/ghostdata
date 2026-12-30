@@ -44,3 +44,17 @@ jobs:
           for p in generators relationships privacy core cli; do
             npm pack --dry-run -w packages/$p >/dev/null
           done
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # npm runs scripts through cmd.exe here, so this catches Unix-only script syntax.
+      - name: Build
+        run: npm run build
